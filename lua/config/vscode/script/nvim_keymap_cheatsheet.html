@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neovim 快捷键键盘参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .keyboard-container {
+            background: #2d2d3a;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .key {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #3d3d4d, #2d2d3d);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            position: relative;
+            line-height: 1.2;
+        }
+
+        /* 大写符号显示在左上角 */
+        .key .shift-char {
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        /* 小写符号显示在右下角 */
+        .key .normal-char {
+            position: absolute;
+            bottom: 4px;
+            right: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 单个字符居中显示 */
+        .key .single-char {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .key:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .key.wide {
+            width: 80px;
+        }
+
+        .key.extra-wide {
+            width: 100px;
+        }
+
+        .key.space {
+            width: 300px;
+        }
+
+        .key.wide-1-5 {
+            width: 75px;
+        }
+
+        .key.wide-2 {
+            width: 100px;
+        }
+
+        .key.wide-2-5 {
+            width: 125px;
+        }
+
+        .key.highlight {
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Color categories */
+        .key.code { background: linear-gradient(145deg, #3498db, #2980b9); }
+        .key.task { background: linear-gradient(145deg, #27ae60, #229954); }
+        .key.quick { background: linear-gradient(145deg, #9b59b6, #8e44ad); }
+        .key.file { background: linear-gradient(145deg, #f39c12, #e67e22); }
+        .key.text { background: linear-gradient(145deg, #e67e22, #d35400); }
+        .key.window { background: linear-gradient(145deg, #e91e63, #c2185b); }
+        .key.view { background: linear-gradient(145deg, #00bcd4, #0097a7); }
+        .key.panel { background: linear-gradient(145deg, #f44336, #d32f2f); }
+        .key.multiple { 
+            background: linear-gradient(145deg, #607d8b, #455a64);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(96, 125, 139, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(96, 125, 139, 0.8); }
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-color.code { background: #3498db; }
+        .legend-color.task { background: #27ae60; }
+        .legend-color.quick { background: #9b59b6; }
+        .legend-color.file { background: #f39c12; }
+        .legend-color.text { background: #e67e22; }
+        .legend-color.window { background: #e91e63; }
+        .legend-color.view { background: #00bcd4; }
+        .legend-color.panel { background: #f44336; }
+        .legend-color.multiple { background: #607d8b; }
+
+        .tooltip {
+            position: fixed;
+            background: rgba(0,0,0,0.95);
+            border: 1px solid #444;
+            border-radius: 10px;
+            padding: 15px;
+            max-width: 400px;
+            z-index: 1000;
+            pointer-events: none;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tooltip-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .tooltip-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+        }
+
+        .tooltip-item:last-child {
+            border-bottom: none;
+        }
+
+        .tooltip-key {
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .tooltip-desc {
+            color: #aaa;
+            margin-left: 10px;
+        }
+
+        .section {
+            background: #2d2d3a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .section h2 {
+            color: #4ecdc4;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #4ecdc4;
+            padding-bottom: 10px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .shortcut-item {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+
+        .shortcut-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .shortcut-item.code { border-left-color: #3498db; }
+        .shortcut-item.task { border-left-color: #27ae60; }
+        .shortcut-item.quick { border-left-color: #9b59b6; }
+        .shortcut-item.file { border-left-color: #f39c12; }
+        .shortcut-item.text { border-left-color: #e67e22; }
+        .shortcut-item.window { border-left-color: #e91e63; }
+        .shortcut-item.view { border-left-color: #00bcd4; }
+        .shortcut-item.panel { border-left-color: #f44336; }
+
+        .shortcut-key {
+            color: #4ecdc4;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .shortcut-desc {
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .shortcut-mode {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .mode-n { color: #98fb98; }
+        .mode-v { color: #ffa07a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Neovim 快捷键键盘参考</h1>
+        <p class="subtitle">悬停在按键上查看快捷键详情 | 鼠标悬停查看完整列表</p>
+
+        <div class="legend" id="legend"></div>
+
+        <div class="keyboard-container">
+            <div class="keyboard-row">
+                <button class="key escape" data-key="Esc"><span class="single-char">Esc</span></button>
+                <button class="key" data-key="1"><span class="shift-char">!</span><span class="normal-char">1</span></button>
+                <button class="key" data-key="2"><span class="shift-char">@</span><span class="normal-char">2</span></button>
+                <button class="key" data-key="3"><span class="shift-char">#</span><span class="normal-char">3</span></button>
+                <button class="key" data-key="4"><span class="shift-char">$</span><span class="normal-char">4</span></button>
+                <button class="key" data-key="5"><span class="shift-char">%</span><span class="normal-char">5</span></button>
+                <button class="key" data-key="6"><span class="shift-char">^</span><span class="normal-char">6</span></button>
+                <button class="key" data-key="7"><span class="shift-char">&amp;</span><span class="normal-char">7</span></button>
+                <button class="key" data-key="8"><span class="shift-char">*</span><span class="normal-char">8</span></button>
+                <button class="key" data-key="9"><span class="shift-char">(</span><span class="normal-char">9</span></button>
+                <button class="key" data-key="0"><span class="shift-char">)</span><span class="normal-char">0</span></button>
+                <button class="key" data-key="-"><span class="shift-char">_</span><span class="normal-char">-</span></button>
+                <button class="key" data-key="="><span class="shift-char">+</span><span class="normal-char">=</span></button>
+                <button class="key wide-1-5" data-key="Backspace"><span class="single-char">←</span></button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key wide-1-5" data-key="Tab"><span class="single-char">Tab</span></button>
+                <button class="key q" data-key="q"><span class="single-char">Q</span></button>
+                <button class="key w" data-key="w"><span class="single-char">W</span></button>
+                <button class="key e" data-key="e"><span class="single-char">E</span></button>
+                <button class="key r" data-key="r"><span class="single-char">R</span></button>
+                <button class="key t" data-key="t"><span class="single-char">T</span></button>
+                <button class="key y" data-key="y"><span class="single-char">Y</span></button>
+                <button class="key u" data-key="u"><span class="single-char">U</span></button>
+                <button class="key i" data-key="i"><span class="single-char">I</span></button>
+                <button class="key o" data-key="o"><span class="single-char">O</span></button>
+                <button class="key p" data-key="p"><span class="single-char">P</span></button>
+                <button class="key" data-key="["><span class="shift-char">{</span><span class="normal-char">[</span></button>
+                <button class="key" data-key="]"><span class="shift-char">}</span><span class="normal-char">]</span></button>
+                <button class="key wide" data-key="\"><span class="shift-char">|</span><span class="normal-char">\</span></button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key wide-2" data-key="CapsLock"><span class="single-char">Caps</span></button>
+                <button class="key a" data-key="a"><span class="single-char">A</span></button>
+                <button class="key s" data-key="s"><span class="single-char">S</span></button>
+                <button class="key d" data-key="d"><span class="single-char">D</span></button>
+                <button class="key f" data-key="f"><span class="single-char">F</span></button>
+                <button class="key g" data-key="g"><span class="single-char">G</span></button>
+                <button class="key h" data-key="h"><span class="single-char">H</span></button>
+                <button class="key j" data-key="j"><span class="single-char">J</span></button>
+                <button class="key k" data-key="k"><span class="single-char">K</span></button>
+                <button class="key l" data-key="l"><span class="single-char">L</span></button>
+                <button class="key" data-key=";"><span class="shift-char">:</span><span class="normal-char">;</span></button>
+                <button class="key" data-key="'"><span class="shift-char">"</span><span class="normal-char">'</span></button>
+                <button class="key wide-2-5" data-key="Enter"><span class="single-char">Enter</span></button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key wide-2-5" data-key="Shift"><span class="single-char">Shift</span></button>
+                <button class="key z" data-key="z"><span class="single-char">Z</span></button>
+                <button class="key x" data-key="x"><span class="single-char">X</span></button>
+                <button class="key c" data-key="c"><span class="single-char">C</span></button>
+                <button class="key v" data-key="v"><span class="single-char">V</span></button>
+                <button class="key b" data-key="b"><span class="single-char">B</span></button>
+                <button class="key n" data-key="n"><span class="single-char">N</span></button>
+                <button class="key m" data-key="m"><span class="single-char">M</span></button>
+                <button class="key" data-key=","><span class="shift-char">&lt;</span><span class="normal-char">,</span></button>
+                <button class="key" data-key="."><span class="shift-char">&gt;</span><span class="normal-char">.</span></button>
+                <button class="key" data-key="/"><span class="shift-char">?</span><span class="normal-char">/</span></button>
+                <button class="key wide-2-5" data-key="Shift"><span class="single-char">Shift</span></button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key wide-2" data-key="Ctrl"><span class="single-char">Ctrl</span></button>
+                <button class="key wide" data-key="Win"><span class="single-char">Win</span></button>
+                <button class="key wide" data-key="Alt"><span class="single-char">Alt</span></button>
+                <button class="key space" data-key="Space"><span class="single-char">Space</span></button>
+                <button class="key wide" data-key="Alt"><span class="single-char">Alt</span></button>
+                <button class="key wide" data-key="Win"><span class="single-char">Win</span></button>
+                <button class="key" data-key="Menu"><span class="single-char">Fn</span></button>
+                <button class="key wide-2" data-key="Ctrl"><span class="single-char">Ctrl</span></button>
+            </div>
+        </div>
+
+        <div id="categories-container"></div>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-title" id="tooltipTitle"></div>
+        <div id="tooltipContent"></div>
+    </div>
+
+    <script>
+        // Define categories with their metadata and shortcuts
+        const categories = {
+            code: { icon: '🔧', name: '代码', color: '#3498db', shortcuts: [] },
+            task: { icon: '⚡', name: '任务', color: '#27ae60', shortcuts: [] },
+            quick: { icon: '🚀', name: '快速', color: '#9b59b6', shortcuts: [] },
+            file: { icon: '📁', name: '文件', color: '#f39c12', shortcuts: [] },
+            text: { icon: '📝', name: '文本', color: '#e67e22', shortcuts: [] },
+            window: { icon: '🪟', name: '窗口', color: '#e91e63', shortcuts: [] },
+            view: { icon: '👁️', name: '视图', color: '#00bcd4', shortcuts: [] },
+            panel: { icon: '🎛️', name: '面板', color: '#f44336', shortcuts: [] }
+        };
+
+        // Define all shortcuts
+        const shortcuts = [
+            { category: 'quick', key: 'leader + q + r', desc: '重启Neovim', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + P', desc: 'Markdown预览(侧边)', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + p', desc: 'Markdown预览', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + k', desc: '键盘快捷键', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + s', desc: '打开设置', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + f', desc: '快速打开', highlightKey: 'q' },
+            { category: 'quick', key: 'leader + q + c', desc: '命令面板', highlightKey: 'q' },
+            { category: 'view', key: 'leader + v + m', desc: '切换缩略图', highlightKey: 'v' },
+            { category: 'view', key: 'leader + v + b', desc: '切换面包屑', highlightKey: 'v' },
+            { category: 'view', key: 'leader + v + c', desc: '切换居中布局', highlightKey: 'v' },
+            { category: 'view', key: 'leader + v + z', desc: '切换禅模式', highlightKey: 'v' },
+            { category: 'view', key: 'leader + v + f', desc: '切换全屏', highlightKey: 'v' },
+            { category: 'panel', key: 'leader + p + d', desc: '打开调试控制台', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + m', desc: '打开问题面板', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + o', desc: '打开输出面板', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + \\', desc: '切换终端', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + T', desc: '新建终端', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + t', desc: '聚焦终端', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + p + p', desc: '切换面板', highlightKey: 'p' },
+            { category: 'panel', key: 'leader + b + B', desc: '切换辅助侧边栏', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + C', desc: '打开Claude Code面板', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + c', desc: '打开Cline面板', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + x', desc: '打开扩展', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + g', desc: '打开源代码管理', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + s', desc: '打开搜索', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + e', desc: '打开资源管理器', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + f', desc: '聚焦侧边栏', highlightKey: 'b' },
+            { category: 'panel', key: 'leader + b + b', desc: '切换侧边栏', highlightKey: 'b' },
+            { category: 'task', key: 'leader + t + c', desc: '配置任务运行器', highlightKey: 't' },
+            { category: 'task', key: 'leader + t + t', desc: '运行测试', highlightKey: 't' },
+            { category: 'task', key: 'leader + t + r', desc: '运行任务', highlightKey: 't' },
+            { category: 'task', key: 'leader + t + d', desc: '配置默认测试任务', highlightKey: 't' },
+            { category: 'task', key: 'leader + t + k', desc: '终止当前任务', highlightKey: 't' },
+            { category: 'task', key: 'leader + t + l', desc: '显示任务列表', highlightKey: 't' },
+            { category: 'window', key: 'leader + w + W', desc: '上一个窗口', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + w', desc: '下一个窗口', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + C', desc: '关闭窗口', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + N', desc: '新建窗口', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + n', desc: '新建标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + r', desc: '关闭右侧标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + l', desc: '关闭左侧标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + o', desc: '关闭其他标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + a', desc: '关闭所有标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + c', desc: '关闭当前标签页', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + L', desc: '切换编辑器布局', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + [', desc: '上一个编辑器组', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + ]', desc: '下一个编辑器组', highlightKey: 'w' },
+            { category: 'window', key: 'leader + w + g', desc: '关闭编辑器组', highlightKey: 'w' },
+            { category: 'window', key: 'leader + -', desc: '水平分割', highlightKey: 'Space' },
+            { category: 'window', key: 'leader + |', desc: '垂直分割', highlightKey: 'Space' },
+            { category: 'text', key: 'leader + leader + s', desc: 'Jump快速跳转', highlightKey: 'Space' },
+            { category: 'text', key: 'leader + m + p', desc: '智能粘贴', highlightKey: 'm' },
+            { category: 'file', key: 'leader + f + r', desc: '打开最近文件', highlightKey: 'f' },
+            { category: 'file', key: 'leader + f + s', desc: '保存当前文件', highlightKey: 'f' },
+            { category: 'file', key: 'leader + f + o', desc: '快速打开文件', highlightKey: 'f' },
+            { category: 'code', key: 'leader + c + r', desc: 'v模式下选择代码进行重构', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + k', desc: '触发代码建议', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + j', desc: '触发参数提示', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + h', desc: '显示悬停信息', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + l', desc: '快速修复', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + n', desc: '重命名符号', highlightKey: 'c' },
+            { category: 'code', key: 'leader + c + f', desc: '格式化文档', highlightKey: 'c' },
+            { category: 'code', key: 'K', desc: '显示悬停信息', highlightKey: 'k' },
+            { category: 'window', key: 'g + b', desc: '向后导航', highlightKey: 'g' },
+            { category: 'code', key: 'g + ]', desc: '跳转到下一个问题', highlightKey: 'g' },
+            { category: 'code', key: 'g + [', desc: '跳转到上一个问题', highlightKey: 'g' },
+            { category: 'window', key: 'g + f', desc: '向前导航', highlightKey: 'g' },
+            { category: 'text', key: 'p', desc: '粘贴后保存', highlightKey: 'p' },
+            { category: 'code', key: 'z + c', desc: '折叠当前代码块', highlightKey: 'z' },
+            { category: 'code', key: 'z + o', desc: '展开当前折叠', highlightKey: 'z' },
+            { category: 'code', key: 'z + M', desc: '折叠所有代码', highlightKey: 'z' },
+            { category: 'code', key: 'z + R', desc: '展开所有折叠', highlightKey: 'z' },
+            { category: 'window', key: 'Ctrl + H', desc: '上一个标签页', highlightKey: 'Ctrl' },
+            { category: 'text', key: 'Ctrl + U', desc: '向上添加光标', highlightKey: 'Ctrl' },
+            { category: 'text', key: 'Ctrl + D', desc: '向下添加光标', highlightKey: 'Ctrl' },
+            { category: 'code', key: 'Ctrl + K', desc: '选择上一个建议', highlightKey: 'Ctrl' },
+            { category: 'code', key: 'Ctrl + J', desc: '选择下一个建议', highlightKey: 'Ctrl' },
+            { category: 'window', key: 'Ctrl + L', desc: '下一个标签页', highlightKey: 'Ctrl' },
+            { category: 'text', key: '<', desc: '减少选中行缩进', highlightKey: ',' },
+            { category: 'text', key: '>', desc: '增加选中行缩进', highlightKey: '.' },
+        ];
+
+        // Color mapping
+        const categoryColors = {
+            'code': '#3498db',
+            'task': '#27ae60',
+            'quick': '#9b59b6',
+            'file': '#f39c12',
+            'text': '#e67e22',
+            'window': '#e91e63',
+            'view': '#00bcd4',
+            'panel': '#f44336'
+        };
+
+        // Build key shortcuts mapping for tooltips and organize by category
+        const keyShortcuts = {};
+        shortcuts.forEach(s => {
+            if (!keyShortcuts[s.highlightKey]) {
+                keyShortcuts[s.highlightKey] = [];
+            }
+            keyShortcuts[s.highlightKey].push(s);
+            
+            // Also add to category shortcuts
+            if (categories[s.category]) {
+                categories[s.category].shortcuts.push(s);
+            }
+        });
+
+        // Render legend dynamically
+        function renderLegend() {
+            const legendContainer = document.getElementById('legend');
+            legendContainer.innerHTML = '';
+            
+            Object.keys(categories).forEach(categoryKey => {
+                const cat = categories[categoryKey];
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                legendItem.innerHTML = `<div class="legend-color ${categoryKey}" style="background: ${cat.color}"></div>${cat.name}`;
+                legendContainer.appendChild(legendItem);
+            });
+        }
+
+        // Render category sections dynamically
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+            
+            Object.keys(categories).forEach(categoryKey => {
+                const cat = categories[categoryKey];
+                const section = document.createElement('div');
+                section.className = 'section';
+                
+                const h2 = document.createElement('h2');
+                h2.textContent = `${cat.icon} ${cat.name}`;
+                h2.style.color = cat.color;
+                h2.style.borderBottomColor = cat.color;
+                
+                const grid = document.createElement('div');
+                grid.className = 'section-grid';
+                
+                cat.shortcuts.forEach(shortcut => {
+                    const item = document.createElement('div');
+                    item.className = `shortcut-item ${categoryKey}`;
+                    item.style.borderLeftColor = cat.color;
+                    
+                    const keyDiv = document.createElement('div');
+                    keyDiv.innerHTML = `<span class="shortcut-key" style="color: ${cat.color}">${shortcut.key}</span>`;
+                    
+                    const descDiv = document.createElement('div');
+                    descDiv.className = 'shortcut-desc';
+                    descDiv.textContent = shortcut.desc;
+                    
+                    item.appendChild(keyDiv);
+                    item.appendChild(descDiv);
+                    grid.appendChild(item);
+                });
+                
+                section.appendChild(h2);
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+        }
+
+        // Initialize rendering
+        renderLegend();
+        renderCategories();
+
+        // Highlight keys
+        document.querySelectorAll('.key').forEach(key => {
+            const keyName = key.dataset.key;
+            const shortcuts = keyShortcuts[keyName] || [];
+            
+            if (shortcuts.length > 0) {
+                // Use the category of the first shortcut
+                const category = shortcuts[0].category;
+                key.classList.add(category);
+                key.classList.add('highlight');
+            }
+
+            // Add hover tooltip
+            key.addEventListener('mouseenter', (e) => {
+                const tooltip = document.getElementById('tooltip');
+                const tooltipTitle = document.getElementById('tooltipTitle');
+                const tooltipContent = document.getElementById('tooltipContent');
+                
+                if (shortcuts.length > 0) {
+                    tooltipTitle.textContent = keyName;
+                    tooltipContent.innerHTML = shortcuts.map(s => 
+                        `<div class="tooltip-item">
+                            <span class="tooltip-key" style="color: ${categoryColors[s.category]}">${s.key}</span>
+                            <span class="tooltip-desc">${s.desc}</span>
+                        </div>`
+                    ).join('');
+                    
+                    tooltip.style.display = 'block';
+                    tooltip.style.left = (e.clientX + 15) + 'px';
+                    tooltip.style.top = (e.clientY + 15) + 'px';
+                }
+            });
+
+            key.addEventListener('mouseleave', () => {
+                const tooltip = document.getElementById('tooltip');
+                tooltip.style.display = 'none';
+            });
+
+            key.addEventListener('mousemove', (e) => {
+                const tooltip = document.getElementById('tooltip');
+                if (tooltip.style.display === 'block') {
+                    tooltip.style.left = (e.clientX + 15) + 'px';
+                    tooltip.style.top = (e.clientY + 15) + 'px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+# Neovim 临时文件
+*.swp
+*.swo
+*.swn
+*.luac
+*.lua.backup
+
+# 交换文件
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# 会话文件
+Session.vim
+Sessionx.vim
+*.session
+
+# 备份文件
+*~
+*.bak
+*.old
+*.orig
+
+# Undo 文件
+[._]*.un~
+.un~
+
+# 标签文件
+tags
+TAGS
+*.tags
+*.ctags
+
+# viminfo 文件
+[._]*viminfo
+[._]*viminfo.*
+
+# 本地配置文件
+local.lua
+local.vim
+
+# 插件管理器
+pack/
+plugin/
+autoload/
+
+# 文件浏览
+netrw.*
+
+# 其他编辑器文件
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# IDE 配置
+.idea/
+.vscode/
+*.code-workspace
+
+# 临时生成的文件
+*.tmp
+temp/
+tmp/
+
+# 日志文件
+*.log
+logs/
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node modules (如果有)
+node_modules/
+
+# 临时 HTML 速查表
+nvim_keymap_cheatsheet_generated.html
+
+# VSCode 工作区设置
+.vscode/
+*.code-workspace
