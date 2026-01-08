@@ -73,4 +73,18 @@ end, {
     desc = "$$:文本:导航:Jump快速跳转"
 })
 
+-- 搜索光标下的单词（使用 Vim 原生搜索）
+-- * 搜索光标下的单词，n 下一个，N 上一个
+-- 可直接使用 Vim 原生的 *、n、N，这里提供 leader 快捷键作为替代
+M.search = {
+    -- 搜索光标下的单词（模拟 * 键）
+    searchWordUnderCursor = function()
+        vim.api.nvim_feedkeys('*', 'n', false)
+    end
+}
+
+vim.keymap.set('n', '<leader>sw', M.search.searchWordUnderCursor, {
+    desc = "$$:文本:搜索:搜索光标下的单词"
+})
+
 return M
