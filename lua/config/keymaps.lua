@@ -5,10 +5,10 @@ local map_opts = {
 }
 
 -- 通用增强导航映射
-vim.keymap.set('n', 'H', '^', {
+vim.keymap.set({ 'n', 'v', 'o' }, 'H', '^', {
     desc = "移动到行首第一个非空白字符"
 })
-vim.keymap.set('n', 'L', '$', {
+vim.keymap.set({ 'n', 'v', 'o' }, 'L', '$', {
     desc = "移动到行尾"
 })
 
